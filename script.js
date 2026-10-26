@@ -104,27 +104,36 @@ formCadastrar.addEventListener("submit", (evento) => {
     inputCadastrar.value = "";
 })
 
+function normalizar(texto) {
+    return texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
+}
 
-    const musicaPesquisada = input.value;
+
+form.addEventListener("input", (e) => {
+
+    const termoPesquisado = normalizar(e.target.value.trim());
 
     classes.forEach(e => {
         const paragrafo = e.querySelector("p");
 
-        const texto = paragrafo.textContent.toLowerCase();
+        const textoMusica = normalizar(paragrafo.textContent)
 
-        if (texto.replaceAll(".", "") === musicaPesquisada.toLowerCase()) {
+        if(textoMusica.includes(termoPesquisado)){
             e.style.display = "flex";
-            return;
         }
+        else{
 
-        e.style.display = "none";
+            e.style.display = "none";
+
+        }
     })
-
-    input.value = "";
 })
+
+form.addEventListener("submit", (e)=> e.preventDefault())
 
 classes.forEach(e => {
 
@@ -132,7 +141,7 @@ classes.forEach(e => {
 
         const idDaMusica = e.dataset.id;
 
-        
+
 
         divPaiFlutuante.classList.add("ativo");
 
