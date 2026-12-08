@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var conexao = builder.Configuration.GetConnectionString("conexao");
+var conexao = builder.Configuration.GetConnectionString("DefaultConnection");
 
 if (conexao == null)
 {
@@ -27,6 +27,12 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    dbContext.Database.Migrate();
+}
 
 app.UseCors();
 

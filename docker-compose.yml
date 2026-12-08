@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysqldb_container
+    environment:
+      MYSQL_ROOT_PASSWORD: teste
+      MYSQL_DATABASE: meu_banco
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pteste"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  minha-api:
+    build: ./Api
+    container_name: dotnet_api_container
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=meu_banco;uid=root;pwd=teste;
+    depends_on:
+      db:
+        condition: service_healthy
+
+  meu-frontend:
+    build: .
+    container_name: frontend_container
+    ports:
+      - "3000:80"
+    volumes:
+      - ./:/usr/share/nginx/html
+    depends_on:
+      - minha-api
+
+volumes:
+  mysql_data:

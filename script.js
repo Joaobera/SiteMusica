@@ -28,7 +28,7 @@ formEntrar.addEventListener("submit", (evento) => {
 
     async function login() {
         try {
-            const response = await fetch('http://localhost:5157/api/usuarios', {
+            const response = await fetch('http://localhost:5000/api/usuarios', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -71,7 +71,7 @@ formCadastrar.addEventListener("submit", (evento) => {
 
     async function cadastro() {
         try {
-            const response = await fetch('http://localhost:5157/api/usuarios/cadastro', {
+            const response = await fetch('http://localhost:5000/api/usuarios/cadastro', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -157,7 +157,7 @@ classes.forEach(e => {
         async function buscarMusica(id) {
 
             try {
-                const url = `http://localhost:5157/api/musicas/${id}`;
+                const url = `http://localhost:5000/api/musicas/${id}`;
 
                 const resposta = await fetch(url);
 
